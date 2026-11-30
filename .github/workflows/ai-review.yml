@@ -84,7 +84,13 @@ jobs:
                   model="openai/gpt-4o-mini",
                   temperature=0.2,
               )
-              review = response.choices[0].message.content
+              if hasattr(response, "choices"):
+                  review = response.choices[0].message.content
+              elif isinstance(response, dict):
+                  review = response["choices"][0]["message"]["content"]
+              else:
+                  review = str(response)
+
               with open("review.md", "w", encoding="utf-8") as out:
                   out.write("### 🤖 Pré-revue IA (GitHub Models)\n\n" + review + "\n\n---\n*Pré-revue générée via GitHub Actions (`models: read`) avec `gpt-4o-mini`.*")
           except Exception as e:
