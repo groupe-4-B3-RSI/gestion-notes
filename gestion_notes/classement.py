@@ -8,5 +8,5 @@ def classer(etudiants: dict) -> list:
     croissant sur leur nom.
     """
     lignes = [(nom, moyenne(notes)) for nom, notes in etudiants.items()]
-    lignes.sort(key=lambda x: (-x.__getitem__(1), x.__getitem__(0)))
+    lignes.sort(key=lambda x: (-x, x))
     return [(rang, nom, moy) for rang, (nom, moy) in enumerate(lignes, start=1)]
