@@ -48,3 +48,5 @@ ruff check .
 1. Complétez `EQUIPE.md`.
 2. Créez les labels, milestones et issues : `python outils/initialiser_github.py --repo <organisation>/<depot>`.
 3. Lisez l'énoncé du TP : les règles de branches, de commits et de revue y sont décrites.
+
+Suivi du projet : [Tableau Projects](https://github.com/orgs/groupe-4-B3-RSI/projects/1)
