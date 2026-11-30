@@ -22,3 +22,16 @@ def mention(m):
 def admis(m):
     """Un étudiant est admis à partir de 10 de moyenne."""
     return m >= 10
+
+def moyenne_ponderee(notes_coefficients):
+    """Moyenne pondérée : reçoit une liste de tuples (note, coefficient).
+
+    Exemple :
+        >>> moyenne_ponderee([(12, 2), (16, 3)])
+        14.4
+    """
+    total_points = sum(note * coef for note, coef in notes_coefficients)
+    total_coefs = sum(coef for _, coef in notes_coefficients)
+    if total_coefs == 0:
+        raise ValueError("La somme des coefficients ne peut pas être zéro.")
+    return round(total_points / total_coefs, 2)
