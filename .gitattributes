@@ -1,0 +1,3 @@
+# Forcer les fins de ligne Unix pour les hooks Git (obligatoire sous Windows)
+.githooks/commit-msg text eol=lf
+.githooks/pre-commit text eol=lf
