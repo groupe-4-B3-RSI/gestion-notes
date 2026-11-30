@@ -1,0 +1,39 @@
+```yaml
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Construire et publier la release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Configurer Python 3.12
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2f  # v5.3.0
+        with:
+          python-version: "3.12"
+
+      - name: Installer l'outil de build
+        run: pip install build
+
+      - name: Construire le paquet Python (.whl et .tar.gz)
+        run: python -m build
+
+      - name: Créer la release GitHub avec le paquet
+        uses: softprops/action-gh-release@c062e08bd532815e2082a85e87e3ef29c3e6d191  # v2.0.8
+        with:
+          files: dist/*
+          generate_release_notes: true
+          fail_on_unmatched_files: false
+```
