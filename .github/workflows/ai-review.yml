@@ -1,0 +1,106 @@
+name: Pré-revue IA
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+  models: read
+  pull-requests: write
+
+jobs:
+  ai-review:
+    name: Analyse du diff avec GitHub Models
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Configurer Python 3.12
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b  # v5.3.0
+        with:
+          python-version: "3.12"
+
+      - name: Installer le client OpenAI
+        run: pip install openai
+
+      - name: Extraire le diff de la PR
+        run: |
+          git diff origin/${{ github.base_ref }}...HEAD > diff.txt
+
+      - name: Interroger GitHub Models
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - << 'EOF'
+          import os
+          from openai import OpenAI
+
+          diff_path = "diff.txt"
+          if not os.path.exists(diff_path) or os.path.getsize(diff_path) == 0:
+              print("Diff vide, aucune revue nécessaire.")
+              with open("review.md", "w", encoding="utf-8") as f:
+                  f.write("### 🤖 Pré-revue IA (GitHub Models)\n\nAucun changement de code détecté dans le diff.")
+              exit(0)
+
+          with open(diff_path, "r", encoding="utf-8", errors="replace") as f:
+              diff_text = f.read()
+
+          # Tronquer pour éviter de saturer le contexte
+          if len(diff_text) > 8000:
+              diff_text = diff_text[:8000] + "\n\n... [diff tronqué]"
+
+          prompt = f"""Tu es un relecteur de code automatisé bienveillant pour un projet Python étudiant (gestion-notes).
+          Analyse le diff Git suivant et fournis une pré-revue concise et structurée en français :
+          1. **Résumé** : 2-3 puces expliquant ce qui change.
+          2. **Points positifs** : bonnes pratiques observées (conventions, tests, etc.).
+          3. **Suggestions & points d'attention** : bugs potentiels, cas limites, lisibilité.
+          4. **Avertissement** : Rappeler clairement qu'une validation humaine par un membre de l'équipe reste obligatoire.
+
+          Voici le diff Git :
+          ```diff
+          {diff_text}
+          ```
+          """
+
+          token = os.environ.get("GITHUB_TOKEN")
+          client = OpenAI(
+              base_url="https://models.github.ai/inference",
+              api_key=token,
+          )
+
+          try:
+              response = client.chat.completions.create(
+                  messages=[
+                      {"role": "system", "content": "Tu es un relecteur de code Python senior, concis et formateur."},
+                      {"role": "user", "content": prompt}
+                  ],
+                  model="openai/gpt-4o-mini",
+                  temperature=0.2,
+              )
+              if hasattr(response, "choices"):
+                  review = response.choices[0].message.content
+              elif isinstance(response, dict):
+                  review = response["choices"][0]["message"]["content"]
+              else:
+                  review = str(response)
+
+              with open("review.md", "w", encoding="utf-8") as out:
+                  out.write("### 🤖 Pré-revue IA (GitHub Models)\n\n" + review + "\n\n---\n*Pré-revue générée via GitHub Actions (`models: read`) avec `gpt-4o-mini`.*")
+          except Exception as e:
+              print(f"Erreur appel GitHub Models : {e}")
+              with open("review.md", "w", encoding="utf-8") as out:
+                  out.write(f"### 🤖 Pré-revue IA (GitHub Models)\n\n⚠️ *L'analyse automatique n'a pas pu aboutir ({e}). La revue humaine reste requise.*")
+          EOF
+
+      - name: Publier le commentaire sur la PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr comment ${{ github.event.pull_request.number }} --body-file review.md
