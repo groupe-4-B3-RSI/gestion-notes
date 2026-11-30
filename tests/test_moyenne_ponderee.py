@@ -1,5 +1,6 @@
 ﻿"""Tests pour la fonction moyenne_ponderee."""
 import pytest
+
 from gestion_notes.notes import moyenne_ponderee
 
 
