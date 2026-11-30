@@ -25,6 +25,31 @@ def test_moyenne_ponderee_coefficient_zero_leve_erreur():
         moyenne_ponderee([(10, 0)])
 
 
+def test_moyenne_ponderee_coefficient_negatif_leve_erreur():
+    """Un coefficient négatif lève une ValueError, même si le total est > 0."""
+    with pytest.raises(ValueError):
+        moyenne_ponderee([(15, 3), (10, -1)])
+
+
+def test_moyenne_ponderee_liste_vide_leve_erreur():
+    """Une liste vide lève une ValueError."""
+    with pytest.raises(ValueError):
+        moyenne_ponderee([])
+
+
+def test_moyenne_ponderee_note_hors_plage_leve_erreur():
+    """Une note < 0 ou > 20 lève une ValueError."""
+    with pytest.raises(ValueError):
+        moyenne_ponderee([(-1, 2)])
+    with pytest.raises(ValueError):
+        moyenne_ponderee([(20.5, 2)])
+
+
+def test_moyenne_ponderee_valeurs_limites():
+    """Les notes 0 et 20 sont valides."""
+    assert moyenne_ponderee([(0, 1), (20, 1)]) == 10.0
+
+
 def test_moyenne_ponderee_arrondie_deux_decimales():
     """Le résultat est arrondi à 2 décimales."""
     assert moyenne_ponderee([(11, 1), (14, 2)]) == 13.0
