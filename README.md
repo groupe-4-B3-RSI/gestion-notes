@@ -1,3 +1,9 @@
+##Welcome dans le ReadMe
+
+# lien
+
+https://groupe-4-B3-RSI.github.io/gestion-notes/
+
 # gestion-notes
 
 Petit outil en Python qui calcule les moyennes, les mentions et le classement d'une promotion à partir d'un fichier CSV.
@@ -29,13 +35,13 @@ ruff check .
 
 ## Organisation du dépôt
 
-| Dossier | Contenu |
-|---|---|
+| Dossier          | Contenu                                                          |
+| ---------------- | ---------------------------------------------------------------- |
 | `gestion_notes/` | le code (notes, classement, statistiques, lecture et export CSV) |
-| `tests/` | les tests pytest |
-| `donnees/` | un fichier de notes d'exemple |
-| `site/` | le modèle de la page GitHub Pages du projet |
-| `outils/` | création des labels, milestones et issues ; génération du site |
+| `tests/`         | les tests pytest                                                 |
+| `donnees/`       | un fichier de notes d'exemple                                    |
+| `site/`          | le modèle de la page GitHub Pages du projet                      |
+| `outils/`        | création des labels, milestones et issues ; génération du site   |
 
 ## Pour l'équipe
 
