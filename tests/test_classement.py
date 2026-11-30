@@ -1,11 +1,11 @@
-﻿from gestion_notes.classement import classer
+from gestion_notes.classement import classer
 
 
 def test_premier():
-    etudiants = {"Abena": (12, 14), "Carine": (16, 18), "Daouda": (9, 8)}
-    assert classer(etudiants) == (1, "Carine", 17)
+    etudiants = {"Abena": [12, 14], "Carine": [16, 18], "Daouda": [9, 8]}
+    assert classer(etudiants)[0] == (1, "Carine", 17)
 
 
 def test_dernier():
-    etudiants = {"Abena": (12, 14), "Carine": (16, 18), "Daouda": (9, 8)}
-    assert classer(etudiants)[-1] == "Daouda"
+    etudiants = {"Abena": [12, 14], "Carine": [16, 18], "Daouda": [9, 8]}
+    assert classer(etudiants)[-1][1] == "Daouda"
