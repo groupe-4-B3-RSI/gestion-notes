@@ -50,3 +50,4 @@ ruff check .
 3. Lisez l'énoncé du TP : les règles de branches, de commits et de revue y sont décrites.
 
 Suivi du projet : [Tableau Projects](https://github.com/orgs/groupe-4-B3-RSI/projects/1)
+Documentation : [Wiki du projet](https://github.com/groupe-4-B3-RSI/gestion-notes/wiki)
