@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14233f">
+  <meta name="description" content="Découvrez comment la pré-revue IA des pull requests fonctionne dans le projet gestion-notes, ses limites et ses garanties.">
+  <title>Automatisation avec l’IA · gestion-notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="hero hero--page">
+    <div class="hero__inner">
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="automatisation-ia.html" aria-current="page">Automatisation avec l’IA</a>
+      </nav>
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> GitHub Actions · GitHub Models</p>
+      <h1>Une aide à la revue,<br><span>pas un feu vert.</span></h1>
+      <p class="hero__lead">Le projet utilise une IA pour préparer une première lecture des pull requests. Voici ce qu’elle fait, ce qu’elle ne fait pas et comment l’équipe garde le contrôle.</p>
+      <div class="hero__actions">
+        <a class="button" href="index.html">Retour à l’accueil <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero__index" aria-hidden="true">02 <span></span> AUTOMATISATION · IA</div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="section" aria-labelledby="declenchement">
+      <div class="section__heading">
+        <p class="eyebrow eyebrow--dark">Le fonctionnement</p>
+        <h2 id="declenchement">De la pull request au commentaire.</h2>
+        <p>Le workflow <code>.github/workflows/ai-review.yml</code> se déclenche quand une pull request est ouverte ou mise à jour vers <code>main</code> ou <code>develop</code>.</p>
+      </div>
+      <ol class="ai-steps">
+        <li><strong>Lecture du changement</strong><span>GitHub Actions récupère le diff entre la branche de la pull request et sa branche cible.</span></li>
+        <li><strong>Analyse préliminaire</strong><span>Le diff, limité à 8&nbsp;000 caractères, est transmis à GitHub Models avec le modèle configuré dans le workflow.</span></li>
+        <li><strong>Retour sur la pull request</strong><span>L’IA produit un résumé, des points positifs et des pistes de vérification dans un commentaire.</span></li>
+      </ol>
+    </section>
+
+    <section class="section section--ai" aria-labelledby="limites">
+      <div class="section__heading">
+        <p class="eyebrow eyebrow--dark">Garder son jugement</p>
+        <h2 id="limites">Ce que l’IA ne décide pas.</h2>
+      </div>
+      <div class="ai-cards">
+        <article class="ai-card"><h3>Pas de fusion automatique</h3><p>Le workflow publie un commentaire. Il ne fusionne aucune pull request et ne remplace pas la validation humaine.</p></article>
+        <article class="ai-card"><h3>Une lecture incomplète</h3><p>Le diff est tronqué au-delà de 8&nbsp;000 caractères. L’IA peut manquer du contexte, rater un bug ou suggérer quelque chose d’inadapté.</p></article>
+        <article class="ai-card"><h3>Des tests toujours nécessaires</h3><p>Exécutez les tests et vérifiez vous-même les changements. Un commentaire positif n’est pas une preuve que le code est correct.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="securite">
+      <div class="section__heading">
+        <p class="eyebrow eyebrow--dark">Données et sécurité</p>
+        <h2 id="securite">Le diff est envoyé au modèle.</h2>
+        <p>Le contenu modifié — y compris les commentaires et noms de variables — est transmis à GitHub Models pour analyse. N’ajoutez jamais de mot de passe, jeton, clé API ou autre secret à une pull request.</p>
+      </div>
+      <div class="notice-card">
+        <strong>Le contenu d’une pull request reste une donnée non fiable.</strong>
+        <p>Une consigne écrite dans le code peut tenter d’influencer le modèle. Le workflow lui demande de relire le diff, mais cette précaution ne garantit pas une réponse parfaite. Les permissions du workflow sont limitées à la lecture du dépôt, l’accès au modèle et la publication d’un commentaire sur les pull requests.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cout">
+      <div class="section__heading">
+        <p class="eyebrow eyebrow--dark">Disponibilité</p>
+        <h2 id="cout">Un service soumis à quota.</h2>
+        <p>L’analyse dépend de la disponibilité et des limites d’utilisation de GitHub Models ainsi que des permissions accordées au workflow. En cas d’échec, le contrôle humain et les vérifications habituelles restent la référence.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>gestion-notes <span aria-hidden="true">·</span> Automatisation IA</span>
+    <a href="index.html">Retour à l’accueil</a>
+  </footer>
+</body>
+</html>
