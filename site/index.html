@@ -3,32 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>gestion-notes {{VERSION}}</title>
+  <meta name="theme-color" content="#14233f">
+  <meta name="description" content="Calculez les moyennes, mentions et le classement d'une promotion avec gestion-notes.">
+  <title>gestion-notes · {{VERSION}}</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <p class="sur-titre">Projet d'équipe · TP final Git et GitHub</p>
-    <h1>gestion-notes</h1>
-    <p class="accroche">Moyennes, mentions et classement d'une promotion, à partir d'un simple fichier CSV.</p>
-    <p class="version">Dernière version : <strong>{{VERSION}}</strong> · <a href="{{URL_RELEASE}}">télécharger</a></p>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Outil de gestion de promotion</p>
+      <h1>Les résultats,<br><span>en toute clarté.</span></h1>
+      <p class="hero__lead">Calculez les moyennes, attribuez les mentions et obtenez le classement de votre promotion à partir d’un fichier CSV.</p>
+      <div class="hero__actions">
+        <a class="button" href="{{URL_RELEASE}}">Télécharger la dernière version <span aria-hidden="true">↗</span></a>
+        <span class="version">Version <strong>{{VERSION}}</strong></span>
+      </div>
+      <div class="hero__index" aria-hidden="true">01 <span></span> GESTION · NOTES</div>
+    </div>
   </header>
-  <main>
-    <section>
-      <h2>Utilisation</h2>
-      <p>Téléchargez le paquet <code>.tar.gz</code> joint à la dernière release, puis :</p>
-      <pre><code>pip install gestion_notes-*.tar.gz
+
+  <main id="contenu">
+    <section class="section section--intro" aria-labelledby="demarrer">
+      <div class="section__heading">
+        <p class="eyebrow eyebrow--dark">Simple et rapide</p>
+        <h2 id="demarrer">Du fichier au classement.</h2>
+        <p>Installez l’outil, puis lancez-le sur votre fichier de notes.</p>
+      </div>
+      <div class="install-card">
+        <div class="install-card__top"><span class="status-dot" aria-hidden="true"></span><span>Terminal</span><span class="install-card__label">2 commandes</span></div>
+        <pre><code>pip install gestion-notes
 python -m gestion_notes donnees/exemple.csv</code></pre>
+        <p class="helper-text">Le fichier CSV utilise le point-virgule comme séparateur. Les notes sont exprimées sur 20.</p>
+      </div>
     </section>
-    <section>
-      <h2>Changements depuis la version précédente</h2>
-      {{CHANGEMENTS}}
+
+    <section class="section section--results" aria-labelledby="classement">
+      <div class="section__heading section__heading--row">
+        <div>
+          <p class="eyebrow eyebrow--dark">Exemple de résultat</p>
+          <h2 id="classement">Un classement lisible d’un coup d’œil.</h2>
+        </div>
+        <p class="section__aside">Calculé à partir des données d’exemple<br> · moyenne sur 20</p>
+      </div>
+      <div class="table-scroll" role="region" aria-label="Exemple de classement, défilement horizontal disponible" tabindex="0">
+        <table class="ranking">
+          <caption>Classement de la promotion — exemple</caption>
+          <thead>
+            <tr><th scope="col">Rang</th><th scope="col">Étudiant·e</th><th scope="col">Moyenne</th><th scope="col">Mention</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="rank rank--top">01</span></td><th scope="row">Carine</th><td class="grade">17,00 <span>/ 20</span></td><td><span class="mention mention--high">Très bien</span></td></tr>
+            <tr><td><span class="rank">02</span></td><th scope="row">Emmanuel</th><td class="grade">15,00 <span>/ 20</span></td><td><span class="mention">Bien</span></td></tr>
+            <tr><td><span class="rank">03</span></td><th scope="row">Abena</th><td class="grade">13,00 <span>/ 20</span></td><td><span class="mention">Assez bien</span></td></tr>
+            <tr><td><span class="rank">04</span></td><th scope="row">Bella</th><td class="grade">13,00 <span>/ 20</span></td><td><span class="mention">Assez bien</span></td></tr>
+            <tr><td><span class="rank">05</span></td><th scope="row">Fanta</th><td class="grade">11,00 <span>/ 20</span></td><td><span class="mention">Passable</span></td></tr>
+            <tr><td><span class="rank">06</span></td><th scope="row">Daouda</th><td class="grade">9,33 <span>/ 20</span></td><td><span class="mention mention--low">Ajourné</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note"><span aria-hidden="true">↔</span> Sur petit écran, faites défiler le tableau horizontalement.</p>
     </section>
-    <section>
-      <h2>L'équipe</h2>
-      {{EQUIPE}}
+
+    <section class="section section--updates" aria-labelledby="nouveautes">
+      <div class="section__heading">
+        <p class="eyebrow eyebrow--dark">Le projet évolue</p>
+        <h2 id="nouveautes">Nouveautés</h2>
+      </div>
+      <div class="updates-card">{{CHANGEMENTS}}</div>
+    </section>
+
+    <section class="section section--team" aria-labelledby="equipe">
+      <div class="section__heading section__heading--row">
+        <div>
+          <p class="eyebrow">Groupe 4 · Bachelor 3 RSI</p>
+          <h2 id="equipe">Celles et ceux derrière le projet.</h2>
+        </div>
+        <span class="team-index" aria-hidden="true">2026—27</span>
+      </div>
+      <div class="table-scroll" role="region" aria-label="Membres de l’équipe, défilement horizontal disponible" tabindex="0">
+        {{EQUIPE}}
+      </div>
     </section>
   </main>
-  <footer>Page générée par GitHub Actions le {{DATE}} à partir du commit <code>{{COMMIT}}</code>.</footer>
+
+  <footer class="footer">
+    <span>gestion-notes <span aria-hidden="true">·</span> Projet d’équipe</span>
+    <span>Généré le {{DATE}} · <code>{{COMMIT}}</code></span>
+  </footer>
 </body>
 </html>
