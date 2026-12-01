@@ -507,6 +507,18 @@ pre code {
   color: #3b485b;
 }
 
+.section--team td a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration-color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+
+.section--team td a:hover {
+  color: var(--green);
+}
+
 .footer {
   display: flex;
   width: min(100% - 3rem, 74rem);
