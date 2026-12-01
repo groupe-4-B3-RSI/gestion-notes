@@ -26,6 +26,22 @@ python -m gestion_notes donnees/exemple.csv
 python -m gestion_notes donnees/exemple.csv --export classement.csv
 ```
 
+### Gérer les notes
+
+Ouvrez le menu interactif pour ajouter, consulter, modifier ou supprimer des étudiants et afficher le classement :
+
+```bash
+python -m gestion_notes donnees/mes-notes.csv --gerer
+```
+
+Chaque changement est enregistré immédiatement dans le fichier CSV. Si le fichier n'existe pas, il est créé au premier ajout. Entrez plusieurs notes séparées par des points-virgules, par exemple `12;14,5;16`. Pour modifier les notes d'un étudiant, remplacez sa liste entière. Les notes doivent être comprises entre 0 et 20.
+
+Le mode de calcul classique reste disponible avec la commande d'origine :
+
+```bash
+python -m gestion_notes donnees/mes-notes.csv
+```
+
 ## Tests
 
 ```bash
