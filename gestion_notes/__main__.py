@@ -1,25 +1,49 @@
-"""Ligne de commande : python -m gestion_notes donnees/exemple.csv"""
-import argparse
+﻿import argparse
+import sys
 
-from .classement import classer
-from .export import exporter_csv
-from .lecture import lire_csv
-from .notes import mention
+from gestion_notes.classement import classer
+from gestion_notes.export import exporter_csv
+from gestion_notes.lecture import lire_csv, lire_csv_pondere
+from gestion_notes.notes import mention, moyenne_ponderee
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(prog="gestion_notes", description="Classement d'une promotion")
-    parser.add_argument("fichier", help="fichier CSV de notes (nom;note1;note2;...)")
-    parser.add_argument("--export", metavar="FICHIER", help="exporter le classement en CSV")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Calcul des moyennes et du classement.")
+    parser.add_argument("fichier", help="Chemin vers le fichier CSV de notes")
+    parser.add_argument("--export", help="Chemin du fichier CSV de sortie")
+    parser.add_argument(
+        "--pondere",
+        action="store_true",
+        help="Active la moyenne pondérée (format note:coef dans le CSV)",
+    )
     args = parser.parse_args(argv)
 
-    lignes = classer(lire_csv(args.fichier))
-    for rang, nom, moy in lignes:
-        print(f"{rang:>3}  {nom:<12} {moy:6.2f}  {mention(moy)}")
+    try:
+        if args.pondere:
+            donnees = lire_csv_pondere(args.fichier)
+            lignes = [
+                (nom, moyenne_ponderee(couples)) for nom, couples in donnees.items()
+            ]
+            lignes.sort(key=lambda x: x.__getitem__(0))
+            lignes.sort(key=lambda x: x.__getitem__(1), reverse=True)
+            resultat = [
+                (rang, nom, moy) for rang, (nom, moy) in enumerate(lignes, start=1)
+            ]
+        else:
+            etudiants = lire_csv(args.fichier)
+            resultat = classer(etudiants)
+    except (FileNotFoundError, ValueError, OSError) as err:
+        print(f"Erreur : {err}", file=sys.stderr)
+        return 1
+
+    for rang, nom, moy in resultat:
+        print(f"{rang}. {nom} : {moy:.2f} ({mention(moy)})")
+
     if args.export:
-        exporter_csv(lignes, args.export)
-        print(f"Classement exporté dans {args.export}")
+        exporter_csv(resultat, args.export)
+
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
