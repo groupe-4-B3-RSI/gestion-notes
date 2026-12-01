@@ -1,3 +1,9 @@
+##Welcome dans le ReadMe
+
+# lien
+
+https://groupe-4-B3-RSI.github.io/gestion-notes/
+
 # gestion-notes
 
 Petit outil en Python qui calcule les moyennes, les mentions et le classement d'une promotion à partir d'un fichier CSV.
@@ -29,16 +35,19 @@ ruff check .
 
 ## Organisation du dépôt
 
-| Dossier | Contenu |
-|---|---|
+| Dossier          | Contenu                                                          |
+| ---------------- | ---------------------------------------------------------------- |
 | `gestion_notes/` | le code (notes, classement, statistiques, lecture et export CSV) |
-| `tests/` | les tests pytest |
-| `donnees/` | un fichier de notes d'exemple |
-| `site/` | le modèle de la page GitHub Pages du projet |
-| `outils/` | création des labels, milestones et issues ; génération du site |
+| `tests/`         | les tests pytest                                                 |
+| `donnees/`       | un fichier de notes d'exemple                                    |
+| `site/`          | le modèle de la page GitHub Pages du projet                      |
+| `outils/`        | création des labels, milestones et issues ; génération du site   |
 
 ## Pour l'équipe
 
 1. Complétez `EQUIPE.md`.
 2. Créez les labels, milestones et issues : `python outils/initialiser_github.py --repo <organisation>/<depot>`.
 3. Lisez l'énoncé du TP : les règles de branches, de commits et de revue y sont décrites.
+
+Suivi du projet : [Tableau Projects](https://github.com/orgs/groupe-4-B3-RSI/projects/1)
+Documentation : [Wiki du projet](https://github.com/groupe-4-B3-RSI/gestion-notes/wiki)
