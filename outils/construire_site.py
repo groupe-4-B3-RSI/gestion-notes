@@ -9,6 +9,7 @@ En local comme dans GitHub Actions, le dépôt doit être cloné avec ses tags
 import datetime
 import html
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -55,10 +56,23 @@ def equipe():
     lignes = [ligne for ligne in texte.splitlines() if ligne.startswith("|")]
     if len(lignes) < 3:
         return "<p>Équipe non renseignée.</p>"
-    cellules = [[html.escape(c.strip()) for c in ligne.strip("|").split("|")] for ligne in lignes]
+    cellules = [[c.strip() for c in ligne.strip("|").split("|")] for ligne in lignes]
     entete, donnees = cellules[0], [c for c in cellules[2:] if any(c)]
-    th = "".join(f"<th>{c}</th>" for c in entete)
-    trs = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in ligne) + "</tr>" for ligne in donnees)
+    th = "".join(f"<th>{html.escape(c)}</th>" for c in entete)
+    trs = ""
+    for ligne in donnees:
+        cellules_ligne = []
+        for index, cellule in enumerate(ligne):
+            contenu = html.escape(cellule)
+            if index == 0 and len(ligne) > 1:
+                login = ligne[1].strip().removeprefix("@").strip()
+                if re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?", login):
+                    contenu = (
+                        f'<a href="https://github.com/{login}" '
+                        f'target="_blank" rel="noopener noreferrer">{contenu}</a>'
+                    )
+            cellules_ligne.append(f"<td>{contenu}</td>")
+        trs += "<tr>" + "".join(cellules_ligne) + "</tr>"
     return f"<table><tr>{th}</tr>{trs}</table>"
 
 
@@ -71,7 +85,6 @@ def main():
         "CHANGEMENTS": changements(version, precedente),
         "EQUIPE": equipe(),
         "DATE": datetime.datetime.now(datetime.timezone.utc).strftime("%d/%m/%Y"),
-        "COMMIT": git("rev-parse", "--short", "HEAD"),
     }
     page = (RACINE / "site" / "index.html").read_text(encoding="utf-8")
     for cle, val in valeurs.items():
