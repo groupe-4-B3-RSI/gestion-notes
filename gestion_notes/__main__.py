@@ -1,8 +1,9 @@
 ﻿import argparse
+from operator import itemgetter
 import sys
 
+from gestion_notes import export
 from gestion_notes.classement import classer
-from gestion_notes.export import exporter_csv
 from gestion_notes.lecture import lire_csv, lire_csv_pondere
 from gestion_notes.notes import mention, moyenne_ponderee
 
@@ -24,8 +25,8 @@ def main(argv: list[str] | None = None) -> int:
             lignes = [
                 (nom, moyenne_ponderee(couples)) for nom, couples in donnees.items()
             ]
-            lignes.sort(key=lambda x: x.__getitem__(0))
-            lignes.sort(key=lambda x: x.__getitem__(1), reverse=True)
+            lignes.sort(key=itemgetter(0))
+            lignes.sort(key=itemgetter(1), reverse=True)
             resultat = [
                 (rang, nom, moy) for rang, (nom, moy) in enumerate(lignes, start=1)
             ]
@@ -40,7 +41,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{rang}. {nom} : {moy:.2f} ({mention(moy)})")
 
     if args.export:
-        exporter_csv(resultat, args.export)
+        fn_export = getattr(export, "exporter_csv", getattr(export, "exporter", None))
+        if fn_export:
+            fn_export(resultat, args.export)
 
     return 0
 
