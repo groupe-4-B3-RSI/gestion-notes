@@ -1,6 +1,6 @@
 ﻿import argparse
-from operator import itemgetter
 import sys
+from operator import itemgetter
 
 from gestion_notes import export
 from gestion_notes.classement import classer

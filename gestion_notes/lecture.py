@@ -37,7 +37,7 @@ def lire_csv(chemin: str | Path) -> dict[str, list[float]]:
                     ) from err
                 if val < 0 or val > 20:
                     raise ValueError(
-                        f"Ligne {num_ligne} : note hors bornes ({val}) pour {premier} (attendu 0..20)."
+                        f"Ligne {num_ligne} : note hors bornes ({val}) pour {premier} (0..20)."
                     )
                 notes.append(val)
 
@@ -86,7 +86,7 @@ def lire_csv_pondere(chemin: str | Path) -> dict[str, list[tuple[float, float]]]
                     ) from err
                 if note < 0 or note > 20 or coef <= 0:
                     raise ValueError(
-                        f"Ligne {num_ligne} : note (0..20) ou coefficient (>0) invalide pour {premier}."
+                        f"Ligne {num_ligne} : note (0..20) ou coef (>0) invalide pour {premier}."
                     )
                 couples.append((note, coef))
 
