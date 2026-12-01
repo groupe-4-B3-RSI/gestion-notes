@@ -8,9 +8,13 @@ on:
       - "v*"
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
+
+env:
+  PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
 concurrency:
   group: "pages"
@@ -44,7 +48,25 @@ jobs:
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3.0.1
         with:
           path: "_site"
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
+
+      - name: Vérifier la disponibilité de l’artefact Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 12); do
+            if gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
+              --jq '.artifacts[].name' | grep -Fxq "$PAGES_ARTIFACT_NAME"; then
+              echo "Artefact $PAGES_ARTIFACT_NAME disponible."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "L’artefact $PAGES_ARTIFACT_NAME n’est pas visible après 24 secondes." >&2
+          exit 1
 
       - name: Déployer sur GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4.0.5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
