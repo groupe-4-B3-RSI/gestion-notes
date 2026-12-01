@@ -23,3 +23,20 @@ def test_ex_aequo_parmi_autres_moyennes():
         (3, "Bob", 14.0),
         (4, "Marc", 10.0),
     ]
+
+
+def test_ex_aequo_rangs_competition():
+    """En mode compétition, les ex aequo partagent le même rang (1, 1, 3)."""
+    etudiants = {"Zoe": (18.0,), "Bob": (14.0,), "Alice": (14.0,), "Marc": (10.0,)}
+    resultat = classer(etudiants, competition=True)
+    assert resultat == [
+        (1, "Zoe", 18.0),
+        (2, "Alice", 14.0),
+        (2, "Bob", 14.0),
+        (4, "Marc", 10.0),
+    ]
+
+
+def test_classer_dictionnaire_vide():
+    """Un dictionnaire vide retourne une liste vide."""
+    assert classer({}) == []
